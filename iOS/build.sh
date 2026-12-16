@@ -19,7 +19,7 @@ app="$PWD/build/DerivedData/Build/Products/Release-iphoneos/TubePocket.app"
 plutil -lint "$app/Info.plist"
 test "$(plutil -extract CFBundleExecutable raw "$app/Info.plist")" = TubePocket
 test -s "$app/TubePocket"
-xcrun lipo -verify_arch arm64 "$app/TubePocket"
+xcrun lipo "$app/TubePocket" -verify_arch arm64
 test -s "$app/Assets.car"
 find "$app" -name 'yt_ejs_helper.js' -size +0c | grep -q .
 find "$app" -name 'YouTubeKit.txt' -size +0c | grep -q .
