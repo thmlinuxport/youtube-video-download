@@ -1,0 +1,34 @@
+YouTube Downloader 1.0.0  |  Windows 10/11 x64
+
+Первый запуск
+
+1. Распакуйте весь ZIP в папку, в которую можно записывать файлы.
+2. Откройте PowerShell в этой папке и выполните команду
+
+   .\tools.ps1
+
+   Скрипт скачает yt-dlp, Deno, FFmpeg и FFprobe с сайтов поставщиков,
+   проверит SHA-256 и положит программы в папку tools рядом с EXE.
+   Для этого понадобится интернет и около 550 МБ свободного места.
+   Если PowerShell блокирует скрипт, можно установить компоненты вручную.
+3. Откройте YouTube Downloader.exe и вставьте ссылку на видео.
+
+Для обновления компонентов закройте программу и снова запустите tools.ps1.
+После успешной установки папку tools\cache можно удалить.
+
+Ручная установка
+
+Создайте папку tools рядом с YouTube Downloader.exe. Положите в неё
+четыре файла без дополнительных вложенных папок.
+
+yt-dlp.exe
+https://github.com/yt-dlp/yt-dlp/releases/latest
+
+deno.exe из deno-x86_64-pc-windows-msvc.zip
+https://github.com/denoland/deno/releases/latest
+
+ffmpeg.exe и ffprobe.exe из каталога bin сборки release essentials
+https://www.gyan.dev/ffmpeg/builds/
+
+Компоненты распространяются авторами на собственных условиях.
+Используйте программу для материалов, которые вам разрешено сохранять.
