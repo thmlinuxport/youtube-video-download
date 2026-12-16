@@ -1,0 +1,7 @@
+/.work/
+/build/
+/*.xcodeproj/
+/App/Assets.xcassets/
+/App/Notices/
+.DS_Store
+*.ipa

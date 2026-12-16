@@ -1,0 +1,40 @@
+name: TubePocket
+options:
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  YouTubeKit:
+    url: https://github.com/alexeichhorn/YouTubeKit.git
+    revision: 7618e15c0fe10c8b0aff86b7241cd90cbe447f35
+  swift-lame:
+    url: https://github.com/Phisto/swift-lame.git
+    revision: d85ee80128d7cc36796c984463cfd75b1d38587d
+targets:
+  TubePocket:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes: [Info.plist]
+    settings:
+      base:
+        INFOPLIST_FILE: App/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.thmlinuxport.tubepocket
+        PRODUCT_NAME: TubePocket
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        SWIFT_STRICT_CONCURRENCY: minimal
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SUPPORTS_MACCATALYST: NO
+    dependencies:
+      - package: YouTubeKit
+        product: YouTubeKit
+      - package: swift-lame
+        product: lame
+schemes:
+  TubePocket:
+    build:
+      targets:
+        TubePocket: all

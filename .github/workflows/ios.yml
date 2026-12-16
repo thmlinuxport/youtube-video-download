@@ -1,0 +1,40 @@
+name: iPhone IPA
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "iOS/**"
+      - ".github/workflows/ios.yml"
+  pull_request:
+    paths:
+      - "iOS/**"
+      - ".github/workflows/ios.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  iphone:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install XcodeGen
+        run: |
+          command -v xcodegen || brew install xcodegen
+          xcodegen --version
+      - name: Test, build and verify unsigned arm64 IPA
+        run: bash iOS/build.sh
+      - name: Save IPA and checksum
+        uses: actions/upload-artifact@v7
+        with:
+          name: TubePocket-iPhone
+          path: |
+            iOS/build/output/TubePocket.ipa
+            iOS/build/output/TubePocket.ipa.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
